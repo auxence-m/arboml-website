@@ -124,7 +124,7 @@ export default function ContactForm() {
     const consentError = state.errors?.consent?.[0];
 
     return (
-        <div className="bg-surface-container-lowest p-6 shadow-md md:p-12">
+        <div className="bg-surface-container-lowest p-6 shadow-md md:p-12 lg:col-span-7">
             <div className="mb-6">
                 <span className="text-xs font-semibold font-headline uppercase tracking-wider text-secondary">
                     Service Clients &amp; Estimation
@@ -196,6 +196,8 @@ export default function ContactForm() {
                     <div className="flex items-start gap-2">
                         <Checkbox name="consent"
                                   value="accept"
+                                  as="button"
+                                  type="button"
                                   aria-required="true"
                                   aria-invalid={Boolean(consentError)}
                                   className={`group mt-0.5 inline-flex size-4 shrink-0 items-center justify-center border bg-surface-container-low data-checked:bg-secondary ${consentError ? "border-error" : "border-outline"}`}

@@ -1,5 +1,5 @@
 import {ReactNode} from "react";
-import {ArrowRight, BadgeCheck, LucideIcon, MailCheck, MapPin, PhoneCall, Share2} from "lucide-react";
+import {ArrowRight, BadgeCheck, LucideIcon, MailCheck, MapPin, PhoneCall, Share2, CreditCard, Banknote, CreditCardPlus, Info} from "lucide-react";
 import Link from "next/link";
 
 const municipalities = [
@@ -31,9 +31,24 @@ const socialLinks = [
     },
 ] as const;
 
+const paymentMethods = [
+    {
+        name: "Comptant",
+        icon: Banknote
+    },
+    {
+        name: "Débit",
+        icon: CreditCard
+    },
+    {
+        name: "Crédit",
+        icon: CreditCardPlus
+    }
+] as const;
+
 function ContactCard({ label, icon: Icon, children }: { label: string; icon: LucideIcon; children: ReactNode; }) {
     return (
-        <div className="bg-surface-container-lowest shadow-sm flex flex-col gap-4 p-4">
+        <div className="bg-surface-container-lowest shadow-sm flex flex-col gap-2 p-4">
             <div className="flex items-center justify-between pb-2">
                 <span className="text-xs uppercase font-headline font-semibold tracking-wider text-secondary">
                     {label}
@@ -76,17 +91,33 @@ export function EmailCard() {
     );
 }
 
+export function PaymentMethodsCard() {
+    return (
+        <ContactCard label="Modes de paiement" icon={Banknote}>
+            <div className="flex flex-col gap-1.5">
+                <div className="grid grid-cols-3 gap-1">
+                    {paymentMethods.map(({name, icon: Icon}) => (
+                        <div key={name}
+                             className="flex items-center justify-center gap-1.5 px-2 py-1.5 bg-surface-container-low text-primary">
+                            <Icon size={20} aria-hidden="true" className="text-secondary shrink-0"/>
+                            <span className="font-headline text-sm font-semibold">{name}</span>
+                        </div>
+                    ))}
+                </div>
+                <p className="font-body text-sm text-on-surface-variant flex items-start gap-1.5">
+                    <Info size={16} aria-hidden="true" className="text-secondary shrink-0 mt-0.5"/>
+                    <span>Note : Des frais supplémentaires s&#39;appliquent pour les paiements par carte de crédit.</span>
+                </p>
+            </div>
+        </ContactCard>
+    );
+}
+
 export function SocialReviewsCard() {
     return (
         <ContactCard label="Réseaux Sociaux & Avis" icon={Share2}>
-            <div>
-                <h3 className="text-xl font-headline font-semibold text-primary tracking-tight">Suivez-nous &amp; avis clients</h3>
-                <p className="text-sm font-body leading-relaxed text-on-surface-variant mt-1">
-                    Découvrez nos réalisations récentes sur le terrain et les retours de nos clients sur la Rive-Sud.
-                </p>
-            </div>
-            <div className="flex flex-col gap-2 pt-1">
-                {socialLinks.map(({ title, href, description, descriptionClass, iconPath }) => (
+            <div className="flex flex-col gap-2">
+                {socialLinks.map(({title, href, description, descriptionClass, iconPath}) => (
                     <a key={title} href={href} target="_blank" rel="noopener noreferrer"
                        className="flex items-center justify-between p-2 bg-surface-container-low hover:bg-surface-container transition-colors duration-300 group">
                         <div className="flex items-center gap-2">
@@ -115,13 +146,10 @@ export function SocialReviewsCard() {
 export function ServiceAreaCard() {
     return (
         <div className="bg-surface-container-low p-4 shadow-sm">
-            <div className="flex items-center gap-1 mb-2">
+            <div className="flex items-center gap-1 mb-4">
                 <MapPin size={20} aria-hidden="true" className="text-secondary shrink-0" />
-                <h2 className="text-xl font-headline font-semibold text-primary">Territoire Rive-Sud</h2>
+                <h2 className="text-xl font-headline font-semibold text-primary">Territoires Rive-Sud</h2>
             </div>
-            <p className="text-sm font-body leading-relaxed text-on-surface-variant mb-4">
-                Nous offrons nos services dans l’ensemble des municipalités suivantes :
-            </p>
             <div className="flex flex-wrap gap-1">
                 {municipalities.map((city) => (
                     <span key={city} className="text-xs font-headline px-2 py-1 bg-surface-container-lowest text-primary font-medium">
@@ -129,7 +157,7 @@ export function ServiceAreaCard() {
                     </span>
                 ))}
             </div>
-            <div className="mt-4 pt-1">
+            <div className="mt-2">
                 <Link href="/territoires" className="inline-flex items-center gap-1 text-xs font-headline uppercase tracking-wider text-secondary hover:text-primary transition-colors duration-300 font-semibold group">
                     <span>Voir toutes les municipalités desservies</span>
                     <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1 shrink-0" />
