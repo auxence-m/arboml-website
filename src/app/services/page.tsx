@@ -5,11 +5,11 @@ import {Metadata} from "next";
 import ServicesAreas from "@/components/services/ServicesAreas";
 
 export const metadata: Metadata = {
-    title: 'Nos services',
-    description: "Découvrez les services d’entretien, d’élagage, d’abattage, de plantation d’arbres et de tailles de haies de ArboML sur la Rive-Sud de Montréal. Demandez une soumission gratuite dès aujourd’hui.",
+    title: "Services arboricoles sur la Rive-Sud de Montréal",
+    description: "Élagage, abattage d’arbres, taille et diagnostic arboricole sur la Rive-Sud de Montréal. Découvrez chaque service et trouvez celui qui répond à vos besoins.",
     alternates: {
-        canonical: "https://www.arboml.ca/services",
-    }
+        canonical: "/services",
+    },
 };
 
 export default function Services() {

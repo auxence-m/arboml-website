@@ -3,11 +3,11 @@ import {Metadata} from "next";
 import ContactMain from "@/components/contact/ContactMain";
 
 export const metadata: Metadata = {
-    title: "Contactez-nous",
-    description: "Contactez ArboML pour vos besoins en entretien, élagage, abattage et plantation d’arbres sur la Rive-Sud de Montréal. Demandez une soumission gratuite dès aujourd’hui.",
+    title: "Contact et demande de soumission",
+    description: "Vous avez un projet d’entretien d’arbres sur la Rive-Sud de Montréal? Décrivez vos besoins dans le formulaire ou appelez ArboML au 514 442-8299.",
     alternates: {
-        canonical: "https://www.arboml.ca/contact",
-    }
+        canonical: "/contact",
+    },
 };
 
 export default function Contact() {

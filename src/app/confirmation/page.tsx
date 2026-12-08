@@ -5,11 +5,10 @@ import {redirect} from "next/navigation";
 import {Metadata} from "next";
 
 export const metadata: Metadata = {
-    title: 'Confirmation',
+    title: "Votre demande a bien été reçue",
     robots: {
         index: false,
-        follow: true,
-    }
+    },
 };
 
 const navLinks = [

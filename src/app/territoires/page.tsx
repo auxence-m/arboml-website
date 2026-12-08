@@ -6,11 +6,11 @@ import CitiesFAQ from "@/components/cities/CitiesFAQ";
 
 
 export const metadata: Metadata = {
-    title: "",
-    description: "",
+    title: "Villes desservies sur la Rive-Sud de Montréal",
+    description: "Vous cherchez des services arboricoles à Boucherville, à Longueuil, à Brossard? Consultez la liste des municipalités qu’ArboML dessert sur la Rive-Sud de Montréal.",
     alternates: {
-        canonical: "https://www.arboml.ca/territoires",
-    }
+        canonical: "/territoires",
+    },
 };
 
 
