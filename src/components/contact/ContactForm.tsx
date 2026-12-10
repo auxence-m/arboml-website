@@ -214,7 +214,7 @@ export default function ContactForm() {
 
 
                 <div className="pt-2">
-                    <Button type="submit" disabled={pending} className="group flex w-full items-center justify-center gap-2 bg-secondary-fixed px-12 py-4 text-xl font-semibold font-headline uppercase text-on-secondary-fixed shadow-sm transition-all hover:bg-secondary disabled:opacity-75 cursor-pointer">
+                    <Button type="submit" disabled={pending} className="group flex w-full items-center justify-center gap-2 bg-secondary-fixed px-12 py-4 text-xl font-semibold font-headline uppercase text-on-secondary-fixed shadow-sm transition-all duration-300 hover:bg-secondary disabled:opacity-75 cursor-pointer">
                         {pending ? (
                             <>
                                 <LoaderCircle size={20} aria-hidden="true" className="shrink-0 animate-spin" />
@@ -223,7 +223,7 @@ export default function ContactForm() {
                         ) : (
                             <>
                                 Envoyer ma demande
-                                <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1"/>
+                                <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"/>
                             </>
                         )}
                     </Button>

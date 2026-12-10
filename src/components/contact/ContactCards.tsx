@@ -46,6 +46,8 @@ const paymentMethods = [
     }
 ] as const;
 
+// TODO: UPDATE FACEBOOK AND GOOGLE LINKS
+
 function ContactCard({ label, icon: Icon, children }: { label: string; icon: LucideIcon; children: ReactNode; }) {
     return (
         <div className="bg-surface-container-lowest shadow-sm flex flex-col gap-2 p-4">
@@ -94,8 +96,8 @@ export function EmailCard() {
 export function PaymentMethodsCard() {
     return (
         <ContactCard label="Modes de paiement" icon={Banknote}>
-            <div className="flex flex-col gap-1.5">
-                <div className="grid grid-cols-3 gap-1">
+            <div className="flex flex-col gap-2">
+                <div className="grid grid-cols-3 gap-1 pt-1">
                     {paymentMethods.map(({name, icon: Icon}) => (
                         <div key={name}
                              className="flex items-center justify-center gap-1.5 px-2 py-1.5 bg-surface-container-low text-primary">
@@ -116,7 +118,7 @@ export function PaymentMethodsCard() {
 export function SocialReviewsCard() {
     return (
         <ContactCard label="Réseaux Sociaux & Avis" icon={Share2}>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 pt-1">
                 {socialLinks.map(({title, href, description, descriptionClass, iconPath}) => (
                     <a key={title} href={href} target="_blank" rel="noopener noreferrer"
                        className="flex items-center justify-between p-2 bg-surface-container-low hover:bg-surface-container transition-colors duration-300 group">

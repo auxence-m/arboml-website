@@ -18,7 +18,7 @@ export default function Hero() {
                                 Services professionnels d’entretien d’arbres sur la Rive-Sud
                             </h1>
                             <p className="font-body text-lg text-on-surface-variant max-w-2xl leading-relaxed mb-2 font-medium">
-                                ArboML offre des services d&#39;entretien d&#39;arbres sur toute la Rive-Sud de
+                                ArboML offre des services d&#39;entretien d&#39;arbres toute l’année sur la Rive-Sud de
                                 Montréal. N&#39;hésitez pas à nous contacter par courriel, message texte ou nous
                                 appeler si vous avez plus de questions. Merci.
                             </p>

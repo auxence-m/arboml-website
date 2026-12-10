@@ -56,14 +56,14 @@ export default function FAQuestions() {
                                 <div>
                                     <DisclosureButton className="flex w-full cursor-pointer items-center justify-between gap-4 text-left font-headline text-xl leading-7 font-semibold tracking-tight text-primary">
                                         <span>{question.topic}</span>
-                                        <span aria-hidden="true" className="relative h-6 w-6 shrink-0 text-secondary">
+                                        <span aria-hidden="true" className="relative size-6 shrink-0 text-secondary">
                                                 <Plus size={24} className={`absolute inset-0 transition-all duration-500 ${open ? "opacity-0" : "opacity-100"}`}/>
                                                 <Minus size={24} className={`absolute inset-0 transition-all duration-500 ${open ? "opacity-100" : "opacity-0"}`}/>
                                             </span>
                                     </DisclosureButton>
 
                                     {/* Animate the actual layout height; Headless UI waits for exit transitions before hiding the closed panel. */}
-                                    <DisclosurePanel transition unmount={false} className="grid grid-rows-[1fr] font-body opacity-100 transition-all duration-300 ease-in-out data-closed:grid-rows-[0fr] data-closed:opacity-0">
+                                    <DisclosurePanel transition className="grid grid-rows-[1fr] font-body opacity-100 transition-all duration-300 ease-in-out data-closed:grid-rows-[0fr] data-closed:opacity-0">
                                         <div className="min-h-0 overflow-hidden">
                                             <p className="pt-4 text-base leading-relaxed text-on-surface-variant">
                                                 {question.answer}
