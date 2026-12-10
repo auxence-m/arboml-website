@@ -5,6 +5,7 @@ import ServicesList from "@/components/homepage/ServicesList";
 import AreasOverview from "@/components/homepage/AreasOverview";
 import FAQuestions from "@/components/homepage/FAQuestions";
 import {Metadata} from "next";
+import LocalBusinessSchema from "@/components/LocalBusinessSchema";
 
 export const metadata: Metadata = {
     title: {
@@ -19,13 +20,13 @@ export const metadata: Metadata = {
 export default function Home() {
     return (
         <div>
+            <LocalBusinessSchema />
             <Hero />
             <ServicesList />
             <WhyArboML />
             <AreasOverview />
             <HomeCTA />
             <FAQuestions />
-
         </div>
     );
 }
