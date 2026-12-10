@@ -2,7 +2,7 @@
 
 import {useEffect, useState} from "react";
 import {Button} from "@headlessui/react";
-import {ChevronUp} from "lucide-react";
+import {ArrowUp} from "lucide-react";
 
 export default function ScrollToTop() {
     const [visible, setVisible] = useState(false);
@@ -35,11 +35,10 @@ export default function ScrollToTop() {
     }
 
     return (
-        <Button onClick={scrollToTop}
-                className="fixed bottom-6 right-6 z-50 size-10 flex items-center justify-center rounded-full
-                bg-green-300 text-gray-900 shadow-lg cursor-pointer hover:ring-4 hover:ring-green-200
-                hover:scale-110 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-            <ChevronUp strokeWidth={2} size={20} />
+        <Button onClick={scrollToTop} className="fixed bottom-8 right-8 z-50 size-12 flex items-center justify-center rounded-full
+                bg-secondary-fixed text-on-secondary-fixed font-semibold shadow-lg cursor-pointer hover:ring-4 hover:ring-secondary
+                hover:scale-105 hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
+            <ArrowUp strokeWidth={2} size={20} />
         </Button>
     );
 }
