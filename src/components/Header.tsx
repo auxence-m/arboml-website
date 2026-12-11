@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {CloseButton, Popover, PopoverBackdrop, PopoverButton, PopoverPanel} from '@headlessui/react'
 import {useSelectedLayoutSegment} from "next/navigation";
-import {Phone} from "lucide-react";
+import {Phone, PhoneCall} from "lucide-react";
 import {navigationLinks} from "@/lib/utils";
 
 function HeaderLogo() {
@@ -61,7 +61,7 @@ export default function Header() {
                         <div className="relative bg-surface/90 backdrop-blur-md">
                             <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
                                 <HeaderLogo />
-                                <PopoverButton className="flex flex-col gap-1.5 items-center justify-center bg-secondary-fixed text-on-secondary-fixed size-11 rounded-lg focus-visible:outline-0">
+                                <PopoverButton className="flex flex-col gap-1.5 items-center justify-center bg-secondary-fixed text-on-secondary-fixed size-10 rounded-lg focus-visible:outline-0">
                                     {/* Top bar */}
                                     <span className={`h-0.75 w-6 bg-current transition-transform duration-300 ease-in-out ${open ? "translate-y-2.25 -rotate-45" : ""}`}/>
 
@@ -84,11 +84,19 @@ export default function Header() {
                                     ))}
                                 </nav>
                                 <div className="flex flex-col gap-4 border-t border-outline-variant/60 py-4 font-extrabold">
-                                    <CloseButton as="a" href="tel:+15144428299" className="flex items-center gap-1 py-3 text-center font-boldtext-primary ">
-                                        <Phone size={18} aria-hidden="true" className="shrink-0 text-secondary" />
-                                        <span className="whitespace-nowrap tracking-wider">(514) 442-8299</span>
+                                    <CloseButton as="a" href="tel:+15144428299" className="flex items-center justify-between px-4 py-3 rounded-sm bg-surface-container-low hover:bg-surface-container border border-outline-variant/40 transition-colors">
+                                        <div className="flex items-center gap-3">
+                                            <div className="size-10 rounded-sm bg-primary text-secondary-fixed flex items-center justify-center shrink-0">
+                                                <Phone size={20} aria-hidden="true" className="shrink-0" />
+                                            </div>
+                                            <div className="flex flex-col font-headline"><span
+                                                className="text-xs uppercase tracking-wider text-on-surface-variant">Ligne directe</span>
+                                                <span className="text-base text-primary font-semibold">(514) 442-8299</span>
+                                            </div>
+                                        </div>
+                                        <PhoneCall size={18} aria-hidden="true" className="shrink-0 text-secondary"/>
                                     </CloseButton>
-                                    <CloseButton as={Link} href="/contact" className="bg-secondary-fixed px-4 py-3 text-center uppercase tracking-wider text-on-secondary-fixed">
+                                    <CloseButton as={Link} href="/contact" className="bg-secondary-fixed px-4 py-4 rounded-sm text-center uppercase tracking-wider text-on-secondary-fixed">
                                         Demander une soumission gratuite
                                     </CloseButton>
                                 </div>

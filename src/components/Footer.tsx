@@ -53,6 +53,7 @@ export default function Footer() {
                             </span>
                         </div>
                     </div>
+
                     {/*Second*/}
                     <div>
                         <h2 className={headings}>Navigation</h2>
@@ -66,6 +67,7 @@ export default function Footer() {
                             ))}
                         </ul>
                     </div>
+
                     {/*Third*/}
                     <div>
                         <h2 className={headings}>Services</h2>
@@ -80,13 +82,14 @@ export default function Footer() {
                             ))}
                         </ul>
                     </div>
+
                     {/*Fourth*/}
                     <div>
                         <h2 className={headings}>Coordonnées</h2>
                         <address className="space-y-2 text-base leading-6 text-surface-container-high not-italic">
                             <div className="flex items-center gap-2">
                                 <Phone size={18} aria-hidden="true" className="shrink-0 text-secondary-fixed"/>
-                                <a href="tel:5144428299" className={links}>(514) 442-8299</a>
+                                <a href="tel:+15144428299" className={links}>(514) 442-8299</a>
                             </div>
                             <div className="flex items-center gap-2">
                                 <Mail size={18} aria-hidden="true" className="shrink-0 text-secondary-fixed"/>
@@ -97,6 +100,8 @@ export default function Footer() {
                                 <span>Rive-Sud de Montréal, QC</span>
                             </div>
                         </address>
+
+                        {/*Socials links*/}
                         <div className="mt-4 flex items-center gap-4">
                             <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
                                aria-label="Suivez-nous sur Facebook" className={socials}>
