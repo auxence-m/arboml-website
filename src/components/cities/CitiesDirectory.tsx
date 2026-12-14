@@ -122,7 +122,7 @@ export default function CitiesDirectory() {
                                 <Mail aria-hidden="true" className="shrink-0" />
                                 <span>Vérifier mon secteur</span>
                             </Link>
-                            <a href="tel:5144428299"
+                            <a href="tel:+15144428299"
                                className="hidden sm:inline-flex items-center justify-center gap-1 text-primary-container font-headline text-sm font-bold px-4 py-4 tracking-wide hover:text-secondary transition-colors duration-300">
                                 <Phone size={18} aria-hidden="true" className="shrink-0 text-secondary" />
                                 <span>(514) 442-8299</span>

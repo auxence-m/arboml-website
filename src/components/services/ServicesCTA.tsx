@@ -22,7 +22,7 @@ export default function ServicesCTA() {
                         <Link href="/contact" className="w-full sm:w-auto text-center bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed text-sm uppercase tracking-wider px-6 py-4 shadow-md transition-all font-bold duration-300">
                             Demander une soumission gratuite
                         </Link>
-                        <a href="tel:5144428299" className="w-full sm:w-auto inline-flex items-center justify-center gap-1 text-sm font-semibold uppercase tracking-wider text-surface-bright hover:text-secondary-fixed transition-colors py-1 duration-300">
+                        <a href="tel:+15144428299" className="w-full sm:w-auto inline-flex items-center justify-center gap-1 text-sm font-semibold uppercase tracking-wider text-surface-bright hover:text-secondary-fixed transition-colors py-1 duration-300">
                             <Phone size={18} aria-hidden="true" className="text-secondary-fixed shrink-0" />
                             <span>(514) 442-8299</span>
                         </a>

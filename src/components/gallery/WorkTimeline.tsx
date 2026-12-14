@@ -10,7 +10,7 @@ const TimelineSteps = [
             <>
                 Remplissez notre formulaire en ligne ou appelez-nous au
                 {" "}
-                <a href="tel:5144428299" className="text-primary font-semibold hover:text-secondary transition-colors duration-300">
+                <a href="tel:+15144428299" className="text-primary font-semibold hover:text-secondary transition-colors duration-300">
                     (514) 442-8299
                 </a>
                 {". "}

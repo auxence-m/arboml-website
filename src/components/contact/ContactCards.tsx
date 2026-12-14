@@ -66,7 +66,7 @@ export function PhoneCard() {
     return (
         <ContactCard label="Ligne Directe" icon={PhoneCall}>
             <div>
-                <a href="tel:5144428299" className="text-2xl font-headline leading-tight font-semibold text-primary tracking-tight hover:text-secondary transition-colors duration-300">
+                <a href="tel:+15144428299" className="text-2xl font-headline leading-tight font-semibold text-primary tracking-tight hover:text-secondary transition-colors duration-300">
                     (514) 442-8299
                 </a>
                 <p className="text-sm leading-relaxed font-body text-on-surface-variant mt-1">

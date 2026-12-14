@@ -26,7 +26,7 @@ export default function ContactErrorBanner({message}: {message: string}) {
                         </h2>
                         <p className="font-body text-[14px] leading-snug text-on-error/90">
                             {message} {" "} ou nous appeler directement au {" "}
-                            <a href="tel:5144428299" className="underline font-semibold hover:text-on-error">
+                            <a href="tel:+15144428299" className="underline font-semibold hover:text-on-error">
                                 (514) 442-8299
                             </a>
                         </p>
