@@ -11,7 +11,7 @@ export default function Hero() {
                     <div className="lg:col-span-7 flex flex-col justify-between pr-0 lg:pr-6">
                         <div>
                             <div className="inline-flex items-center gap-1 px-2 py-1 bg-surface-container text-primary font-headline text-[11px] font-semibold uppercase tracking-widest mb-4 shadow-sm border border-outline-variant/50">
-                                <span className="h-2 w-2 shrink-0 rounded-full bg-secondary animate-pulse"/>
+                                <span className="size-2 shrink-0 rounded-full bg-secondary animate-pulse"/>
                                 <span>Rive-Sud de Montréal • Arboriculture professionnelle</span>
                             </div>
                             <h1 className="font-headline font-bold text-[40px] xl:text-6xl text-primary tracking-tight leading-[1.15] uppercase mb-4">
@@ -22,7 +22,7 @@ export default function Hero() {
                                 Montréal. N&#39;hésitez pas à nous contacter par courriel, message texte ou nous
                                 appeler si vous avez plus de questions. Merci.
                             </p>
-                            <p className="font-body text-[15px] leading-6 text-outline mb-6 max-w-xl">
+                            <p className="font-body text-[15px] leading-6 text-on-surface-variant mb-6 max-2w-xl">
                                 La santé de vos arbres est notre priorité. Une expertise certifiée alliant sécurité
                                 d’intervention et respect méticuleux de votre terrain
                             </p>

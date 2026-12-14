@@ -19,7 +19,7 @@ export default function ServicesHero() {
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="mb-4 flex flex-wrap items-center font-headline gap-2">
                     <span className="inline-flex items-center gap-1 bg-primary px-2 py-1 text-[11px] font-semibold tracking-wider text-secondary-fixed uppercase">
-                        <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-secondary-fixed" />
+                        <span aria-hidden="true" className="size-2 shrink-0 bg-secondary-fixed" />
                         Expertise arboricole • Rive-Sud de Montréal
                     </span>
                     <span className="hidden items-center gap-1 text-[11px] font-semibold tracking-wider text-on-surface-variant uppercase sm:inline-flex">

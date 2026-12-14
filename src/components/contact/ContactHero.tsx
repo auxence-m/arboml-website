@@ -3,7 +3,7 @@ export default function ContactHero() {
         <section className="relative w-full bg-surface-container-low pt-8 pb-16 lg:pt-14 lg:pb-24 overflow-hidden border-b border-outline-variant/40">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="inline-flex items-center gap-1 px-2 py-1 bg-primary text-secondary-fixed mb-4">
-                    <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-secondary-fixed" />
+                    <span aria-hidden="true" className="size-2 shrink-0 bg-secondary-fixed" />
                     <span className="font-headline text-[11px] uppercase tracking-widest font-bold">
                         Prise de contact • Rive-Sud de Montréal
                     </span>
