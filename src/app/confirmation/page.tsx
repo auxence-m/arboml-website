@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     title: "Votre demande a bien été reçue",
     robots: {
         index: false,
+        follow: false,
     },
 };
 
@@ -20,9 +21,10 @@ const navLinks = [
 
 export default async function Confirmation() {
     const cookieStore = await cookies()
+    const submitted = cookieStore.get("form-submitted");
 
     // Deny access if cookie is missing
-    if (!cookieStore.get("form-submitted")) {
+    if (submitted?.value !== "true") {
         redirect("/contact")
     }
 

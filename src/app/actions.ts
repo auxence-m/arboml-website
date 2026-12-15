@@ -3,8 +3,9 @@
 import {z} from "zod";
 import {redirect} from "next/navigation";
 import {cookies} from "next/headers";
-import {ContactFormState, formatPhoneNumber, formatServices, formatSubmittedAt, readContactFormFields, services, splitFullName} from "@/lib/utils";
-import {Resend} from "resend";
+import {services} from "@/lib/data";
+import {sendContactEmails} from "@/lib/emails";
+import {ContactFormState} from "@/lib/types";
 
 const formSchema = z.object({
     fullName: z.string().trim().min(1, {error: "Ce champ est requis"})
@@ -29,6 +30,8 @@ const formSchema = z.object({
     consent: z.literal("accept", {error: "Veuillez accepter d’être contacté(e) pour envoyer votre demande."}),
 
     submittedAt: z.iso.datetime(),
+
+    submissionId: z.uuidv4()
 });
 
 export async function submitForm(previousState: ContactFormState, formData: FormData):Promise<ContactFormState> {
@@ -37,86 +40,35 @@ export async function submitForm(previousState: ContactFormState, formData: Form
         redirect("/")
     }
 
-    const validatedFields= formSchema.safeParse(readContactFormFields(formData));
+    const validatedFields= formSchema.safeParse({
+        fullName: formData.get("fullName") ?? "",
+        email: formData.get("email") ?? "",
+        phoneNumber: formData.get("phoneNumber") ?? "",
+        municipality: formData.get("municipality")?? "",
+        services: formData.getAll("services").sort(),
+        description: formData.get("description") ?? "",
+        consent: formData.get("consent") ?? "",
+        submittedAt: formData.get("submittedAt"),
+        submissionId: formData.get("submissionId"),
+    });
 
     if (!validatedFields.success) {
-        return { errors: z.flattenError(validatedFields.error).fieldErrors };
+        const  fieldErrors  = z.flattenError(validatedFields.error).fieldErrors
+
+        // Unvalidated submissionID or submittedAt is a form error
+        if (fieldErrors.submissionId) {
+            return {
+                errors: {},
+                formError: "Une erreur s'est produite durant l'envoi de votre demande. Veuillez réessayer",
+            };
+        }
+
+        return { errors : fieldErrors }
     }
 
-    const submissionId = z.uuidv4().safeParse(formData.get("submissionId"));
-    if (!submissionId.success) {
-        return {
-            errors: {},
-            formError: "Une erreur s'est produite, rechargez la page, puis réessayez",
-        };
-    }
-
-    // Only runs after validation passed.
-    const selectedServices = services
-        .filter(({ name }) => validatedFields.data.services.includes(name))
-        .map(({ value }) => value);
-
-    const payload = {
-        ...validatedFields.data,
-        services: selectedServices,
-    };
-
-    // console.log(payload);
-
-    const apiKey = process.env.RESEND_API_KEY;
-    if (!apiKey) {
-        throw new Error("Missing contact email configuration.");
-    }
 
     try {
-        const resend = new Resend(apiKey);
-
-        const {display, dial} = formatPhoneNumber(payload.phoneNumber);
-        const {firstName} = splitFullName(payload.fullName)
-
-        const { error } = await resend.batch.send(
-            [
-                {
-                    from: "ARBOML <soumissions@notification.arboml.ca>",
-                    to: "auxencemedja@gmail.com",
-                    template: {
-                        id: "estimate-request",
-                        variables: {
-                            FULL_NAME: payload.fullName,
-                            EMAIL_ADDRESS: payload.email,
-                            MESSAGE: payload.description,
-                            MESSAGE_LENGTH: payload.description.length,
-                            MUNICIPALITY: payload.municipality,
-                            PHONE_DIAL: dial,
-                            PHONE_NUMBER: display,
-                            SERVICES: formatServices(payload.services),
-                            SUBMITTED_AT: formatSubmittedAt(new Date(payload.submittedAt)),
-                        }
-                    }
-                },
-                {
-                    from: "ARBOML <soumissions@notification.arboml.ca>",
-                    to: payload.email,
-                    template: {
-                        id: "client-confirmation",
-                        variables: {
-                            CLIENT_FIRST_NAME: firstName,
-                            FULL_NAME: payload.fullName,
-                            EMAIL_ADDRESS: payload.email,
-                            MESSAGE: payload.description,
-                            MUNICIPALITY: payload.municipality,
-                            PHONE_NUMBER: display,
-                            SERVICES: formatServices(payload.services),
-                        }
-                    }
-                }
-            ],
-            { idempotencyKey: `contact-form-${submissionId.data}`},
-        );
-
-        if (error) {
-            console.error("Resend batch send failed: ", error.message);
-        }
+        await sendContactEmails(validatedFields.data);
     } catch (error) {
         console.error("Contact form email submission failed: ", error);
 
@@ -125,17 +77,17 @@ export async function submitForm(previousState: ContactFormState, formData: Form
             formError: "Nous n’avons pas pu confirmer l’envoi de votre demande. Veuillez réessayer",
         };
     }
-    // Redirect to confirmation page
-    // The confirmation page is only accessible through redirect from the contact page
 
     //set cookies to allow access to confirmation page
     const cookieStore = await cookies()
     cookieStore.set({
         name: "form-submitted",
         value: "true",
-        path: "/",
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite:"lax",
         maxAge: 60,
-        httpOnly: true
+        path: "/confirmation",
     });
 
     // redirect to confirmation page
