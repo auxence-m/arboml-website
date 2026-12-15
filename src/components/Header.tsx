@@ -5,7 +5,7 @@ import Link from "next/link";
 import {CloseButton, Popover, PopoverBackdrop, PopoverButton, PopoverPanel} from '@headlessui/react'
 import {useSelectedLayoutSegment} from "next/navigation";
 import {Phone, PhoneCall} from "lucide-react";
-import {navigationLinks} from "@/lib/utils";
+import {navigationLinks} from "@/lib/data";
 
 function HeaderLogo() {
     return (

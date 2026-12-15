@@ -5,10 +5,11 @@ import {ArrowRight, Check, ChevronDown, ChevronRight, CircleAlert, LoaderCircle,
 import {submitForm} from "@/app/actions";
 import {useActionState, useRef, useState} from "react";
 import ContactErrorBanner from "@/components/contact/ContactErrorBanner";
-import {ContactFormState, readContactFormFields, services} from "@/lib/utils";
+import {services} from "@/lib/data";
+import {ContactFormState} from "@/lib/types";
 
 type TextFieldConfig = (typeof contactRows)[number][number];
-type ServiceValue = (typeof services)[number]["name"];
+type ServiceName = (typeof services)[number]["name"];
 
 const controlBase = "w-full min-w-0 bg-surface-container-low text-base font-body placeholder:text-outline transition-colors focus:bg-surface-container-lowest focus:outline-2";
 const initialState: ContactFormState = { errors: {} }
@@ -98,7 +99,15 @@ export default function ContactForm() {
 
     const [state, submitAction, pending] = useActionState<ContactFormState, FormData>(
         (previousState, formData) => {
-            const snapshot = JSON.stringify(readContactFormFields(formData));
+            const snapshot = JSON.stringify({
+                fullName: formData.get("fullName") ?? "",
+                email: formData.get("email") ?? "",
+                phoneNumber: formData.get("phoneNumber") ?? "",
+                municipality: formData.get("municipality")?? "",
+                services: formData.getAll("services").sort(),
+                description: formData.get("description") ?? "",
+                consent: formData.get("consent") ?? "",
+            });
 
             // Create an ID on the first submit or when the submitted values change.
             if (!lastSubmission.current || lastSubmission.current.snapshot !== snapshot) {
@@ -113,7 +122,8 @@ export default function ContactForm() {
         initialState
     );
 
-    const [selected, setSelected] = useState<ServiceValue[]>([]);
+    const [selected, setSelected] = useState<ServiceName[]>([]);
+
     const labels = services
         .filter(({name}) => selected.includes(name))
         .map(({value}) => value);

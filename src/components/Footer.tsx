@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import {Copyright, Phone, Mail, MapPin} from "lucide-react";
-import {navigationLinks, scrollToService} from "@/lib/utils";
+import {scrollToService} from "@/lib/utils";
+import {navigationLinks} from "@/lib/data";
 
 
 const services = [
