@@ -16,8 +16,6 @@ const services = [
     { id: "diagnostic", name: "Diagnostic arboricole"}
 ];
 
-// TODO: UPDATE FACEBOOK AND GOOGLE LINKS
-
 const headings = "mb-4 text-xl leading-7 font-semibold uppercase tracking-wider text-on-primary";
 const links = "text-base leading-6 text-surface-container-high hover:text-secondary-fixed transition-colors duration-300";
 const socials = "flex size-10 items-center justify-center rounded-full bg-primary-container text-surface-bright transition-colors duration-300 hover:bg-secondary-fixed hover:text-on-secondary-fixed";

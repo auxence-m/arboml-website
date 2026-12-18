@@ -46,8 +46,6 @@ const paymentMethods = [
     }
 ] as const;
 
-// TODO: UPDATE FACEBOOK AND GOOGLE LINKS
-
 function ContactCard({ label, icon: Icon, children }: { label: string; icon: LucideIcon; children: ReactNode; }) {
     return (
         <div className="bg-surface-container-lowest shadow-sm flex flex-col gap-2 p-4">

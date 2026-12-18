@@ -31,7 +31,7 @@ const business = {
     telephone,
     email,
     sameAs: [
-        "https://www.facebook.com/YOUR_PAGE_HANDLE", // TODO: UPDATE FACEBOOK LINK
+        "https://www.facebook.com/profile.php?id=61597334651958",
     ],
     areaServed: [
         "Rive-Sud de Montréal, Québec, Canada",

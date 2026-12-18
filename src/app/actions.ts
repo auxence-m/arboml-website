@@ -56,7 +56,7 @@ export async function submitForm(previousState: ContactFormState, formData: Form
         const  fieldErrors  = z.flattenError(validatedFields.error).fieldErrors
 
         // Unvalidated submissionID or submittedAt is a form error
-        if (fieldErrors.submissionId) {
+        if (fieldErrors.submissionId || fieldErrors.submittedAt) {
             return {
                 errors: {},
                 formError: "Une erreur s'est produite durant l'envoi de votre demande. Veuillez réessayer",
