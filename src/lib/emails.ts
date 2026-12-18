@@ -26,8 +26,9 @@ export async function sendContactEmails(data: ContactFormData) : Promise<void> {
     const { data: result, error } = await resend.batch.send(
         [
             {
-                from: "ARBOML <soumissions@notification.arboml.ca>",
-                to: "auxencemedja@gmail.com", // TODO: UPDATE THIS TO info@arboml.ca
+                from: process.env.RESEND_FROM_EMAIL!,
+                to: process.env.RESEND_BUSINESS_EMAIL!,
+                replyTo: email,
                 template: {
                     id: "estimate-request",
                     variables: {
@@ -44,7 +45,7 @@ export async function sendContactEmails(data: ContactFormData) : Promise<void> {
                 }
             },
             {
-                from: "ARBOML <soumissions@notification.arboml.ca>",
+                from: process.env.RESEND_FROM_EMAIL!,
                 to: email,
                 template: {
                     id: "client-confirmation",
