@@ -4,24 +4,23 @@ import "server-only";
 import {formatPhoneNumber, formatServices, formatSubmittedAt, splitFullName} from "@/lib/utils";
 import {Resend} from "resend";
 import {ContactFormData} from "@/lib/types";
-import {services as servicesNames} from "@/lib/data";
+import {services} from "@/lib/data";
 
 const apiKey = process.env.RESEND_API_KEY;
 if (!apiKey) {
-    throw new Error("Missing contact email configuration.");
+    throw new Error("Missing RESEND_API_KEY");
 }
 
 const resend = new Resend(apiKey);
 
 export async function sendContactEmails(data: ContactFormData) : Promise<void> {
-    const {fullName, email, phoneNumber, services, municipality, description, submissionId, submittedAt} = data;
+    const {fullName, email, phoneNumber, municipality, description, submissionId, submittedAt} = data;
 
     const {display, dial} = formatPhoneNumber(phoneNumber);
     const {firstName} = splitFullName(fullName);
 
-    const labels = servicesNames
-        .filter(({name}) => services.includes(name))
-        .map(({value}) => value);
+    const labels = data.services.map((name) =>
+        services.find(service => service.name === name)!.value);
 
     const { data: result, error } = await resend.batch.send(
         [
@@ -67,7 +66,7 @@ export async function sendContactEmails(data: ContactFormData) : Promise<void> {
     );
 
     if (error) {
-        throw new Error("Email batch send failed: " + error.message);
+        throw new Error(error.message);
     }
 
     if (!result || result.data.length !== 2) {
