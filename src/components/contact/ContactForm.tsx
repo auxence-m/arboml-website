@@ -258,7 +258,7 @@ export default function ContactForm() {
             </form>
 
             {
-              !pending && state.formError && <ContactErrorBanner message={state.formError} />
+              !pending && state.formErrorMessage && <ContactErrorBanner message={state.formErrorMessage} />
             }
 
         </div>

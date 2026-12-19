@@ -59,7 +59,7 @@ export async function submitForm(previousState: ContactFormState, formData: Form
         if (fieldErrors.submissionId || fieldErrors.submittedAt) {
             return {
                 errors: {},
-                formError: "Une erreur s'est produite durant l'envoi de votre demande. Veuillez réessayer",
+                formErrorMessage: "Une erreur s'est produite durant l'envoi de votre demande. Veuillez réessayer",
             };
         }
 
@@ -74,7 +74,7 @@ export async function submitForm(previousState: ContactFormState, formData: Form
 
         return {
             errors: {},
-            formError: "Nous n’avons pas pu confirmer l’envoi de votre demande. Veuillez réessayer",
+            formErrorMessage: "Nous n’avons pas pu confirmer l’envoi de votre demande. Veuillez réessayer",
         };
     }
 

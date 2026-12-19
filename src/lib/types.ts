@@ -1,5 +1,5 @@
 export type ContactFormState = {
-    formError?: string;
+    formErrorMessage?: string;
     errors?: {
         fullName?: string[];
         email?: string[];
